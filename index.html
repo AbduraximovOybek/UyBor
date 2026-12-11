@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UyBor — Ko‘chmas mulk platformasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#" class="logo">Uy<span>Bor</span></a>
+
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <nav id="navigation">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#houses">Uylar</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#add-house">E'lon berish</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="languageBtn" class="small-btn">RU</button>
+      <button id="themeBtn" class="small-btn">☾</button>
+      <button id="adminBtn" class="admin-btn">Admin</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div>
+        <span class="hero-label">ISHONCHLI KO‘CHMAS MULK PLATFORMASI</span>
+        <h1>Orzuingizdagi uyni <span>biz bilan toping</span></h1>
+        <p class="hero-text">
+          Sotish va ijaraga berish uchun eng yaxshi uylarni
+          bir joydan toping.
+        </p>
+        <div class="hero-buttons">
+          <a href="#houses" class="primary-btn">Uylarni ko‘rish</a>
+          <a href="#add-house" class="outline-btn">E'lon berish</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000" alt="Zamonaviy uy">
+      </div>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="container">
+      <form id="searchForm" class="search-box">
+        <input id="searchCity" type="text" placeholder="Shahar yoki manzil">
+
+        <select id="searchDeal">
+          <option value="">Sotish / Ijara</option>
+          <option value="sale">Sotiladi</option>
+          <option value="rent">Ijaraga</option>
+        </select>
+
+        <select id="searchType">
+          <option value="">Uy turi</option>
+          <option value="house">Hovli</option>
+          <option value="apartment">Kvartira</option>
+          <option value="cottage">Kottej</option>
+        </select>
+
+        <select id="searchRooms">
+          <option value="">Xonalar soni</option>
+          <option value="1">1 xona</option>
+          <option value="2">2 xona</option>
+          <option value="3">3 xona</option>
+          <option value="4">4+ xona</option>
+        </select>
+
+        <input id="searchPrice" type="number" placeholder="Maksimal narx">
+        <button type="submit" class="primary-btn">Qidirish</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="houses">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-label">KO‘CHMAS MULK</span>
+          <h2>Eng yaxshi uylar</h2>
+          <p>O‘zingizga mos uyni tanlang</p>
+        </div>
+
+        <select id="sortHouses" class="sort-select">
+          <option value="new">Yangi e'lonlar</option>
+          <option value="cheap">Arzonidan</option>
+          <option value="expensive">Qimmatidan</option>
+        </select>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Hammasi</button>
+        <button class="filter-btn" data-filter="sale">Sotiladi</button>
+        <button class="filter-btn" data-filter="rent">Ijaraga</button>
+      </div>
+
+      <div class="results-info">
+        <span>Topilgan uylar: <b id="housesCount">0</b></span>
+        <button id="resetSearch" class="text-btn">Filtrlarni tozalash</button>
+      </div>
+
+      <div id="houseGrid" class="house-grid"></div>
+      <p id="emptyMessage" class="empty-message" hidden>Uy topilmadi.</p>
+    </div>
+  </section>
+
+  <section class="section add-section" id="add-house">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-label">E'LON JOYLASH</span>
+          <h2>Uyingizni e'lon qiling</h2>
+          <p>Ma'lumotlarni to‘ldiring va e'loningizni joylang.</p>
+        </div>
+      </div>
+
+      <form id="houseForm" class="form-card">
+        <div class="form-grid">
+          <label>
+            Uy nomi
+            <input name="title" required placeholder="Masalan: Zamonaviy hovli">
+          </label>
+
+          <label>
+            Narxi (so‘m)
+            <input name="price" type="number" min="1" required>
+          </label>
+
+          <label>
+            Manzil
+            <input name="address" required placeholder="Toshkent shahri">
+          </label>
+
+          <label>
+            Telefon
+            <input name="phone" type="tel" required placeholder="+998 90 123 45 67">
+          </label>
+
+          <label>
+            Uy turi
+            <select name="type" required>
+              <option value="house">Hovli</option>
+              <option value="apartment">Kvartira</option>
+              <option value="cottage">Kottej</option>
+            </select>
+          </label>
+
+          <label>
+            E'lon turi
+            <select name="deal" required>
+              <option value="sale">Sotiladi</option>
+              <option value="rent">Ijaraga</option>
+            </select>
+          </label>
+
+          <label>
+            Xonalar soni
+            <input name="rooms" type="number" min="1" required>
+          </label>
+
+          <label>
+            Maydoni (m²)
+            <input name="area" type="number" min="1" required>
+          </label>
+
+          <label class="full-width">
+            Rasm URL manzili
+            <input name="image" type="url" placeholder="https://example.com/uy.jpg">
+          </label>
+
+          <label class="full-width">
+            Uy haqida
+            <textarea name="description" rows="4" required placeholder="Uy haqida ma'lumot..."></textarea>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-btn">E'lonni joylash</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section about-section" id="about">
+    <div class="container about-content">
+      <div>
+        <span class="section-label">BIZ HAQIMIZDA</span>
+        <h2>Uy topish endi yanada oson</h2>
+        <p>
+          UyBor — uy sotish, sotib olish va ijaraga olish uchun
+          yaratilgan zamonaviy platforma.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <strong id="totalHouses">0</strong>
+          <span>Uy e'lonlari</span>
+        </div>
+        <div class="stat-card">
+          <strong id="favoriteCount">0</strong>
+          <span>Sevimlilar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <span class="section-label">ALOQA</span>
+          <h2>Biz bilan bog‘laning</h2>
+          <p>Savollaringiz bo‘lsa, xabar yuboring.</p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <h3>UyBor jamoasi</h3>
+          <p>Biz sizga yordam berishga tayyormiz.</p>
+          <a class="telegram-link" href="https://t.me/" target="_blank">Telegram orqali yozish ↗</a>
+        </div>
+
+        <form id="contactForm">
+          <input name="name" required placeholder="Ismingiz">
+          <input name="phone" required placeholder="Telefon raqamingiz">
+          <textarea name="message" required placeholder="Xabaringiz"></textarea>
+          <button class="primary-btn" type="submit">Xabar yuborish</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <a href="#" class="logo">Uy<span>Bor</span></a>
+    <p>© 2026 UyBor. Barcha huquqlar himoyalangan.</p>
+  </div>
+</footer>
+
+<div id="detailModal" class="modal">
+  <div class="modal-box">
+    <button class="close-modal" data-close="detailModal">×</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<div id="adminModal" class="modal">
+  <div class="modal-box admin-modal-box">
+    <button class="close-modal" data-close="adminModal">×</button>
+
+    <div id="adminLoginBox">
+      <h2>Admin panelga kirish</h2>
+      <form id="adminLogin">
+        <input id="adminPassword" type="password" placeholder="Admin paroli" required>
+        <button class="primary-btn" type="submit">Kirish</button>
+        <p id="loginError" class="error-message"></p>
+      </form>
+    </div>
+
+    <div id="adminContent" hidden>
+      <div class="admin-heading">
+        <h2>Admin panel</h2>
+        <button id="adminLogout" class="outline-btn">Chiqish</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <strong id="adminTotal">0</strong>
+          <span>Jami e'lonlar</span>
+        </div>
+        <div class="stat-card">
+          <strong id="adminSale">0</strong>
+          <span>Sotuv</span>
+        </div>
+        <div class="stat-card">
+          <strong id="adminRent">0</strong>
+          <span>Ijara</span>
+        </div>
+      </div>
+
+      <div id="adminHouseList" class="admin-house-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
